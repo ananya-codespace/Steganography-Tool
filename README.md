@@ -39,7 +39,7 @@ python stego.py decode -h       # help specific to decode's arguments
 ```
 
 **Important:** the output file must be saved as `.png` (or another lossless format) — the tool enforces this and raises an error otherwise. Saving as `.jpg` will destroy the hidden message, since JPEG compression alters pixel values and the message lives in the least significant bit of each pixel.  
-Input images can be any format (PNG, JPG, etc.) — they get converted to RGB internally either way.  
+Input images can be of any format (PNG, JPG, etc.) — they get converted to RGB internally either way.  
 
 ## How It Works
 
@@ -54,7 +54,7 @@ Every input image is converted to **RGB** mode before processing, regardless of 
   - `& ~1` clears the last bit of the color value to 0
   - `| int(bit)` sets that last bit to the message bit (0 or 1)
   - Since only the very last bit changes, the color shifts by at most 1 out of 255 — visually identical to the original
-- The modified image is saved to a new file
+- The modified image is saved to a new file  
 **Important:** Only standard ASCII characters are supported (letters, numbers, punctuation, spaces). Emoji and certain accented/special Unicode characters have ord() values above 255 and aren't handled correctly by the current 8-bit-per-character encoding (in this project)
 
 ### Decoding
@@ -67,7 +67,7 @@ Every input image is converted to **RGB** mode before processing, regardless of 
 - **Encode:** saves a new `.png` image with the message hidden inside, and prints a confirmation message
 - **Decode:** prints the extracted message directly to the terminal
 - **Errors** (message too long, wrong output format, no hidden message found) are caught and printed with an `[Error]` prefix instead of crashing
-- All the inputs are entered in the terminal, and output is also displayed on the terminal
+- The inputs are taken from (entered into) the terminal, and the outputs are displayed on the terminal as well
 
 ## What I Learned
 - Bit manipulation with `& ~1` and `|` to modify only the least significant bit of a value without affecting the rest
