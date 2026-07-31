@@ -48,7 +48,7 @@ Every input image is converted to **RGB** mode before processing, regardless of 
 
 ### Encoding
 - The message is converted character by character into an 8-bit binary string using `format(ord(ch), '08b')`
-- A 32-bit end marker (`00000001111111100000000111111110`) is appended after the message bits, so decoding knows exactly where the hidden message stops — this specific pattern is used because it's unlikely to occur by chance (when message is not encoded into the image) in ordinary image data 
+- A 32-bit end marker (`00000001111111100000000111111110`) is appended after the message bits, so decoding knows exactly where the hidden message stops — this specific pattern is used because it's unlikely to occur by chance in ordinary, unencoded image data 
 - Each pixel holds 3 usable "slots" — one bit of the message can be hidden in each of its R, G, and B values, so **1 pixel = 3 bits** of message capacity
 - For each color value, the least significant bit is replaced with a message bit using `(pixel[i] & ~1) | int(bit)`:
   - `& ~1` clears the last bit of the color value to 0
